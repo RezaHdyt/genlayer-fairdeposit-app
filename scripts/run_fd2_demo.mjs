@@ -47,7 +47,7 @@ async function write(client, functionName, args, value, label) {
       console.log(label, "submitted", hash);
       demo.txs[label] = hash; demo.receiptStates[label] = "SUBMITTED"; save();
       const receipt = await client.waitForTransactionReceipt({ hash, waitUntil: "decided", interval: 5000, retries: 90 });
-      const state = receipt.statusName || String(receipt.status);
+      const state = receipt.statusName || ({5:"ACCEPTED",7:"FINALIZED"}[receipt.status] || String(receipt.status));
       const exec = receipt.txExecutionResultName || receipt.executionResultName || receipt.txExecutionResult || "";
       console.log(label, "state", state, "execution", exec);
       demo.receiptStates[label] = state;

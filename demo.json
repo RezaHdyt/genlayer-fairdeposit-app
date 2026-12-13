@@ -1,1 +1,57 @@
-{"note":"fd-2 demo not yet run; this file is updated with tx hashes, receipt states and the verdict after the run.","status":"pending"}
+{
+  "network": "studionet",
+  "chainId": 61999,
+  "contract": "0xA5bb4F43D4b12f4555384f1ef2C602Db8794C5f3",
+  "explorerContract": "https://explorer-studio.genlayer.com/address/0xA5bb4F43D4b12f4555384f1ef2C602Db8794C5f3",
+  "app": "https://rezahdyt.github.io/genlayer-fairdeposit-app/",
+  "evidence": {
+    "claim": "https://rezahdyt.github.io/genlayer-fairdeposit-app/evidence/landlord-move-out.html",
+    "response": "https://rezahdyt.github.io/genlayer-fairdeposit-app/evidence/tenant-response.html"
+  },
+  "note": "Demo fixtures (fictional tenancy); 0.1 test GEN represents a USD 1,000 deposit. Landlord claimed 6500 bps ($650); tenant argued 2600 bps ($260) fair.",
+  "txs": {
+    "fund_tenant": "0xb3c1abc2f2e959234618b3425398e13588c14f24ad06afdef33ba40c962b379b",
+    "create_agreement": "0x9c30cd5780d2adbe5cbba52b90574aa6420891cfc6f66d2894ece2ce157ccc72",
+    "fund_deposit": "0x46d7b617b60d0ca0b57863c6b12f47815f01f5d3cdc42a406886a23c5bb7d23f",
+    "open_claim": "0xf9486ae92c7c31df11737f6ea4fed9f6868f3d231e471bdd4a28fde1813b994d",
+    "respond_claim": "0x01064982d261ff5ce5d80803d1f6811daad4ddda1bd95364e653059839f1edb1",
+    "resolve_claim": "0xf0a3c7243120936d4dd961cde66f7d4b57bc28b87d7acca9dfb88cc07a7485bf"
+  },
+  "receiptStates": {
+    "fund_tenant": "FINALIZED",
+    "create_agreement": "FINALIZED",
+    "fund_deposit": "FINALIZED",
+    "open_claim": "FINALIZED",
+    "respond_claim": "FINALIZED",
+    "resolve_claim": "ACCEPTED (decided; finalization pending at last check)"
+  },
+  "executionResults": {
+    "create_agreement": "FINISHED_WITH_RETURN",
+    "fund_deposit": "FINISHED_WITH_RETURN",
+    "open_claim": "FINISHED_WITH_RETURN",
+    "respond_claim": "FINISHED_WITH_RETURN",
+    "resolve_claim": "FINISHED_WITH_RETURN",
+    "fund_tenant": "NOT_VOTED (plain transfer)"
+  },
+  "landlord": "0x08B558924C307F1941b8Fa39CfdFeaf91531e43B",
+  "tenant": "0x29db762396877E4a517BF19c4a2DCe053d90cA23",
+  "agreementId": "fd-2",
+  "agreement": {
+    "bond": "20000000000000000",
+    "claim_evidence_url": "https://rezahdyt.github.io/genlayer-fairdeposit-app/evidence/landlord-move-out.html",
+    "claimant": "0x08b558924c307f1941b8fa39cfdfeaf91531e43b",
+    "deposit": "100000000000000000",
+    "id": "fd-2",
+    "landlord": "0x08b558924c307f1941b8fa39cfdfeaf91531e43b",
+    "landlord_bps": 2600,
+    "release_proposed_by": "",
+    "requested_landlord_bps": 6500,
+    "response_evidence_url": "https://rezahdyt.github.io/genlayer-fairdeposit-app/evidence/tenant-response.html",
+    "status": "RESOLVED",
+    "tenant": "0x29db762396877e4a517bf19c4a2dce053d90ca23",
+    "terms": "12-month lease, Unit 4B (demo). Security deposit USD 1,000 represented on Studionet by 0.1 test GEN. Deposit covers documented damage beyond fair wear and tear, unpaid rent, and cleaning if the unit is left unclean. Move-in and move-out inspection reports are the evidence of record. Pre-existing damage documented at move-in is not chargeable. Deductions are limited to documented, reasonable repair cost (like-for-like, depreciated where applicable; upgrades/betterment not chargeable).",
+    "verdict": "Deduction limited to documented, reasonable repair costs: $90 blind, $120 wall, $50 carpet; hallway scratch pre\u2011existing, so landlord keeps 2600\u202fbps."
+  },
+  "verdictBps": 2600,
+  "requestedBps": 6500
+}
