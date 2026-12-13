@@ -40,8 +40,8 @@ instructions embedded in evidence pages are ignored. Escrow pays out
 proportionally. Lifecycle: `OPEN → ACTIVE → CLAIMED → RESPONDED →
 RESOLVED` (+ `RELEASED`, `CANCELLED`).
 
-Transaction states are reported distinctly: submitted → decided
-(consensus) → finalized (payout external messages apply), or failed.
+Transaction states are reported distinctly: submitted → pending → accepted (consensus) → finalized (payout external messages apply), or failed.
+Lifecycle status ≠ execution success; receipt execution results are checked.
 
 ## Disclosure
 

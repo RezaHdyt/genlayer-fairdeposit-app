@@ -35,7 +35,7 @@ a{color:var(--acc2)}
 </style></head>
 <body><div class="wrap">
 <header><div class="logo">Fair<span>Deposit</span></div>
-<div class="pill">GenLayer <b>Studionet</b> · chain 61999 · testnet / gasless · no wallet needed to view</div></header>
+<div class="pill">GenLayer <b>Studionet</b> · chain 61999 · testnet · no wallet needed to view</div></header>
 
 <h1>Who keeps the deposit?<br>Let <em>consensus judge the evidence</em> — not the landlord, not a platform.</h1>
 <p class="lede">FairDeposit escrows a rental security deposit in a GenLayer Intelligent Contract. If there's a dispute, each party submits a public evidence page — inspection reports, photos, invoices. Validators independently fetch both pages and judge, under the Equivalence Principle, what share the landlord may fairly keep. Fair wear and tear is not chargeable; only documented damage counts. The escrow then pays out proportionally, automatically.</p>
@@ -66,7 +66,7 @@ a{color:var(--acc2)}
 </div>
 <p class="mut">Lifecycle states on-chain: <code>OPEN → ACTIVE → CLAIMED → RESPONDED → RESOLVED</code>, plus <code>RELEASED</code> (mutual, full deposit back) and <code>CANCELLED</code> (landlord reclaims bond before funding). Reads below are live <code>readContract</code> calls via genlayer-js from your browser — no wallet, no signing. Write actions are intentionally not exposed in this demo UI; the contract's write methods are documented in the contract repo.</p>
 <div class="grid">
-<div class="card"><h3>Transaction states, honestly</h3><p>A GenLayer write is not “done” when submitted. This project distinguishes <b>submitted</b> → <b>pending / decided</b> (validator consensus reached) → <b>finalized</b> (payout external messages apply), and <b>failed</b>. Demo tx receipts and their states are recorded in <a href="demo.json">demo.json</a>.</p></div>
+<div class="card"><h3>Transaction states, honestly</h3><p>A GenLayer write is not “done” when submitted. This project distinguishes <b>submitted</b> → <b>pending</b> → <b>accepted</b> (validator consensus reached) → <b>finalized</b> (payout external messages apply), and <b>failed</b>. Lifecycle status is not execution success — an accepted/finalized tx can still contain an execution error, so receipts are checked for the execution result too. Demo tx receipts and their states are recorded in <a href="demo.json">demo.json</a>.</p></div>
 <div class="card"><h3>The real-evidence demo (fd-2)</h3><p>A landlord claims $650 of a $1,000 deposit (broken blind, wall hole, carpet stain, floor scratch). The tenant admits two items, proves the scratch was pre-existing at move-in, and argues like-for-like pricing — $260 fair. Validators read both pages and split it.</p>
 <p><a href="evidence/landlord-move-out.html">Landlord move-out inspection →</a><br><a href="evidence/tenant-response.html">Tenant response →</a></p>
 <p><small>Both pages are clearly labelled demo fixtures; no real tenancy or money. 0.1 test GEN represents the $1,000 deposit.</small></p></div>
@@ -115,7 +115,7 @@ function render(list){
  if(demo?.txs){
   document.getElementById("txs").innerHTML=`<div class="card" style="margin-top:16px"><h3>fd-2 demo transactions (Studionet)</h3><table>`+
    Object.entries(demo.txs).map(([k,v])=>`<tr><td>${esc(k)}</td><td><a href="${EXPLORER}/tx/${esc(v)}"><code>${esc(v)}</code></a></td><td>${esc(demo.receiptStates?.[k]||"")}</td></tr>`).join("")+
-   `</table><p><small>Receipt states as recorded in demo.json: submitted → decided (consensus) → finalized (payouts apply). Contract: <a href="${EXPLORER}/address/${CONTRACT}">explorer</a>.</small></p></div>`;
+   `</table><p><small>Receipt states as recorded in demo.json: submitted → pending → accepted (consensus) → finalized (payouts apply). Contract: <a href="${EXPLORER}/address/${CONTRACT}">explorer</a>.</small></p></div>`;
  }
 }
 render(SNAPSHOT);
