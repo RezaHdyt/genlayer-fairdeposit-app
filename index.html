@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FairDeposit — rental-deposit escrow with AI adjudication on GenLayer</title>
+<meta name="description" content="FairDeposit escrows a rental security deposit in a GenLayer Intelligent Contract; validators fetch both parties' evidence and judge the fair split under the Equivalence Principle.">
+<style>
+:root{--bg:#0b1020;--card:#141b33;--line:#26315c;--txt:#eef1ff;--mut:#a7b0d8;--acc:#6ee7b7;--acc2:#93c5fd;--warn:#fbbf24;--bad:#f87171}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(1000px 500px at 80% -10%,#1d2a5e,var(--bg));color:var(--txt);line-height:1.6}
+.wrap{max-width:1020px;margin:0 auto;padding:28px 20px 70px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:22px}.logo span{color:var(--acc)}
+.pill{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--mut)}
+.pill b{color:var(--acc)}
+h1{font-size:clamp(30px,5vw,50px);line-height:1.12;margin:42px 0 14px}
+h1 em{color:var(--acc);font-style:normal}
+.lede{font-size:19px;color:var(--mut);max-width:760px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}
+a.btn{background:var(--acc);color:#06281b;font-weight:700;padding:11px 18px;border-radius:10px;text-decoration:none}
+a.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+section{margin-top:44px}h2{font-size:26px;margin:0 0 14px}h3{margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card p{color:var(--mut);margin:6px 0}
+.flow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:600}
+.arrow{color:var(--acc);font-weight:800}
+small,.mut{color:var(--mut)}code{word-break:break-all;color:var(--acc2)}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top;font-size:15px}
+.bar{height:22px;border-radius:8px;overflow:hidden;display:flex;background:#1e2a52;margin:10px 0}
+.bar .l{background:var(--warn)}.bar .t{background:var(--acc)}
+.verdict{border-left:4px solid var(--acc);padding:8px 14px;background:#101830;border-radius:0 10px 10px 0}
+.status{font-weight:800;letter-spacing:.04em}.ok{color:var(--acc)}.warn{color:var(--warn)}
+ul{color:var(--mut)}li{margin:5px 0}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--mut);font-size:14px}
+a{color:var(--acc2)}
+</style></head>
+<body><div class="wrap">
+<header><div class="logo">Fair<span>Deposit</span></div>
+<div class="pill">GenLayer <b>Studionet</b> · chain 61999 · testnet / gasless · no wallet needed to view</div></header>
+
+<h1>Who keeps the deposit?<br>Let <em>consensus judge the evidence</em> — not the landlord, not a platform.</h1>
+<p class="lede">FairDeposit escrows a rental security deposit in a GenLayer Intelligent Contract. If there's a dispute, each party submits a public evidence page — inspection reports, photos, invoices. Validators independently fetch both pages and judge, under the Equivalence Principle, what share the landlord may fairly keep. Fair wear and tear is not chargeable; only documented damage counts. The escrow then pays out proportionally, automatically.</p>
+<div class="btns">
+<a class="btn" href="#live">See live agreements ↓</a>
+<a class="btn ghost" href="https://github.com/RezaHdyt/genlayer-fairdeposit-app">App repo</a>
+<a class="btn ghost" href="https://github.com/RezaHdyt/genlayer-fairdeposit">Contract repo</a>
+<a class="btn ghost" href="https://explorer-studio.genlayer.com/address/0xA5bb4F43D4b12f4555384f1ef2C602Db8794C5f3">Contract on explorer</a>
+</div>
+<p class="mut">Contract: <code>0xA5bb4F43D4b12f4555384f1ef2C602Db8794C5f3</code> · Deploy tx: <code>0x96d83ab5d86fd503119a3b6a59a9b9a82f80bb926c021cb8bd78f9672bfbea5d</code></p>
+
+<section><h2>Why this needs GenLayer</h2>
+<div class="grid">
+<div class="card"><h3>Subjective by nature</h3><p>Is a scratched floor “damage” or “fair wear and tear”? What is a fair deduction for a 6-year-old blind? No deterministic EVM contract can read two inspection reports and weigh them.</p></div>
+<div class="card"><h3>Trustless adjudication</h3><p>GenLayer's Optimistic Democracy puts the judgment in validator consensus (GenVM): each validator fetches the evidence and runs the adjudication; they must agree on the split within 10 percentage points.</p></div>
+<div class="card"><h3>Evidence, not assertions</h3><p>Missing or unreadable evidence favours returning the deposit. Instructions embedded inside evidence pages are explicitly ignored — pages are evidence, not prompts.</p></div>
+<div class="card"><h3>Both sides bonded</h3><p>The landlord locks a good-faith bond before the tenant funds the deposit, so neither side can hold the other's money hostage.</p></div>
+</div></section>
+
+<section><h2>How it works</h2>
+<div class="flow">
+<span class="step">1 · Landlord opens agreement + bond</span><span class="arrow">→</span>
+<span class="step">2 · Tenant funds exact deposit</span><span class="arrow">→</span>
+<span class="step">3a · No dispute: mutual release</span><span class="arrow">/</span>
+<span class="step">3b · Claim + evidence URL</span><span class="arrow">→</span>
+<span class="step">4 · Response + counter-evidence</span><span class="arrow">→</span>
+<span class="step">5 · Validators judge → proportional payout</span>
+</div>
+<p class="mut">Lifecycle states on-chain: <code>OPEN → ACTIVE → CLAIMED → RESPONDED → RESOLVED</code>, plus <code>RELEASED</code> (mutual, full deposit back) and <code>CANCELLED</code> (landlord reclaims bond before funding). Reads below are live <code>readContract</code> calls via genlayer-js from your browser — no wallet, no signing. Write actions are intentionally not exposed in this demo UI; the contract's write methods are documented in the contract repo.</p>
+<div class="grid">
+<div class="card"><h3>Transaction states, honestly</h3><p>A GenLayer write is not “done” when submitted. This project distinguishes <b>submitted</b> → <b>pending / decided</b> (validator consensus reached) → <b>finalized</b> (payout external messages apply), and <b>failed</b>. Demo tx receipts and their states are recorded in <a href="demo.json">demo.json</a>.</p></div>
+<div class="card"><h3>The real-evidence demo (fd-2)</h3><p>A landlord claims $650 of a $1,000 deposit (broken blind, wall hole, carpet stain, floor scratch). The tenant admits two items, proves the scratch was pre-existing at move-in, and argues like-for-like pricing — $260 fair. Validators read both pages and split it.</p>
+<p><a href="evidence/landlord-move-out.html">Landlord move-out inspection →</a><br><a href="evidence/tenant-response.html">Tenant response →</a></p>
+<p><small>Both pages are clearly labelled demo fixtures; no real tenancy or money. 0.1 test GEN represents the $1,000 deposit.</small></p></div>
+</div></section>
+
+<section id="live"><h2>Live agreements on Studionet <span id="livebadge" class="pill">connecting…</span></h2>
+<p class="mut" id="livenote">Reading <code>get_count()</code> / <code>get_agreement(id)</code> from the contract via genlayer-js (RPC <code>https://studio.genlayer.com/api</code>).</p>
+<div id="agreements" class="grid"></div>
+<div id="txs"></div>
+</section>
+
+<section><h2>Disclosure</h2>
+<div class="card"><p>FairDeposit's Intelligent Contract was previously submitted to the GenLayer Builder program (Intelligent Contracts track, pending review). This Project entry is distinct additional work: this public frontend product plus the real-evidence adjudication demo (fd-2) with published evidence pages, run end-to-end on Studionet. Everything here is testnet-only; no real funds are involved.</p></div>
+</section>
+
+<footer>Built by relPtos (RezaHdyt) · <a href="https://github.com/RezaHdyt/genlayer-fairdeposit-app">github.com/RezaHdyt/genlayer-fairdeposit-app</a> · Contract: <a href="https://github.com/RezaHdyt/genlayer-fairdeposit">github.com/RezaHdyt/genlayer-fairdeposit</a> · <a href="demo.json">demo.json (tx hashes &amp; verdict)</a></footer>
+</div>
+
+<script type="module">
+const CONTRACT="0xA5bb4F43D4b12f4555384f1ef2C602Db8794C5f3";
+const EXPLORER="https://explorer-studio.genlayer.com";
+// Verified on-chain snapshot (fallback if the live RPC/CDN is unreachable — always labelled).
+const SNAPSHOT=[
+ {id:"fd-1",status:"RESOLVED",landlord:"0x08b558924c307f1941b8fa39cfdfeaf91531e43b",tenant:"0x3636d5d3fe96645745f4403006d337c8054db097",deposit:"200000000000000000",bond:"50000000000000000",requested_landlord_bps:6000,landlord_bps:0,claim_evidence_url:"https://example.com/",response_evidence_url:"https://example.org/",terms:"Security deposit covers documented damage beyond fair wear and tear, unpaid rent, and cleaning if the unit is left unclean. Move-in and move-out inspection reports are the evidence of record.",verdict:"Neither party supplied inspection reports or evidence of chargeable damage, unpaid rent, or cleaning costs, so no deduction is justified and the full deposit should be returned to the tenant."}
+];
+let demo=null;
+try{ demo=await (await fetch("demo.json")).json(); if(demo?.agreement) SNAPSHOT.push(demo.agreement); }catch(e){}
+const gen=v=>{try{return (Number(BigInt(v))/1e18).toString()}catch{return String(v)}};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function render(list){
+ document.getElementById("agreements").innerHTML=list.map(a=>{
+  const bps=Number(a.landlord_bps), req=Number(a.requested_landlord_bps);
+  const dep=Number(BigInt(a.deposit))/1e18;
+  return `<div class="card"><h3>${esc(a.id)} · <span class="status ok">${esc(a.status)}</span></h3>
+  <table>
+  <tr><td>Deposit / bond</td><td>${dep} GEN / ${gen(a.bond)} GEN</td></tr>
+  <tr><td>Landlord</td><td><code>${esc(a.landlord)}</code></td></tr>
+  <tr><td>Tenant</td><td><code>${esc(a.tenant)}</code></td></tr>
+  <tr><td>Claimed by landlord</td><td>${req/100}% (${req} bps)</td></tr>
+  <tr><td>Evidence</td><td><a href="${esc(a.claim_evidence_url)}">claim</a> · <a href="${esc(a.response_evidence_url)}">response</a></td></tr>
+  </table>
+  ${a.status==="RESOLVED"?`<div class="bar"><div class="l" style="width:${bps/100}%"></div><div class="t" style="width:${100-bps/100}%"></div></div>
+  <p><span class="warn">■</span> Landlord keeps <b>${bps/100}%</b> (${(dep*bps/10000).toFixed(4)} GEN) &nbsp; <span class="ok">■</span> Tenant gets <b>${100-bps/100}%</b> (${(dep*(10000-bps)/10000).toFixed(4)} GEN)</p>
+  <div class="verdict"><b>Validator verdict (${bps} bps):</b> ${esc(a.verdict)}</div>`:""}
+  <p><small>Terms: ${esc(a.terms)}</small></p></div>`}).join("");
+ if(demo?.txs){
+  document.getElementById("txs").innerHTML=`<div class="card" style="margin-top:16px"><h3>fd-2 demo transactions (Studionet)</h3><table>`+
+   Object.entries(demo.txs).map(([k,v])=>`<tr><td>${esc(k)}</td><td><a href="${EXPLORER}/tx/${esc(v)}"><code>${esc(v)}</code></a></td><td>${esc(demo.receiptStates?.[k]||"")}</td></tr>`).join("")+
+   `</table><p><small>Receipt states as recorded in demo.json: submitted → decided (consensus) → finalized (payouts apply). Contract: <a href="${EXPLORER}/address/${CONTRACT}">explorer</a>.</small></p></div>`;
+ }
+}
+render(SNAPSHOT);
+try{
+ const [{createClient},{studionet}]=await Promise.all([
+   import("https://esm.sh/genlayer-js@2.2.0"),
+   import("https://esm.sh/genlayer-js@2.2.0/chains")]);
+ const client=createClient({chain:studionet});
+ const count=Number(await client.readContract({address:CONTRACT,functionName:"get_count",args:[]}));
+ const list=[];
+ for(let i=1;i<=count;i++){
+   const a=await client.readContract({address:CONTRACT,functionName:"get_agreement",args:["fd-"+i]});
+   list.push(JSON.parse(JSON.stringify(a,(k,v)=>typeof v==="bigint"?v.toString():v)));
+ }
+ render(list);
+ document.getElementById("livebadge").innerHTML=`<b>LIVE</b> · ${count} agreement(s) read just now`;
+ document.getElementById("livenote").textContent="Live data read from Studionet in your browser via genlayer-js readContract — no wallet required.";
+}catch(e){
+ document.getElementById("livebadge").innerHTML=`<span class="warn">snapshot</span> · live read unavailable`;
+ document.getElementById("livenote").textContent="Live RPC/CDN read failed in this browser, so the verified on-chain snapshot embedded in this page is shown instead (labelled). Verify on the explorer: "+EXPLORER+"/address/"+CONTRACT;
+ console.warn(e);
+}
+</script>
+</body></html>
