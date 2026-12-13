@@ -23,7 +23,7 @@
     "fund_deposit": "FINALIZED",
     "open_claim": "FINALIZED",
     "respond_claim": "FINALIZED",
-    "resolve_claim": "ACCEPTED (decided; finalization pending at last check)"
+    "resolve_claim": "FINALIZED"
   },
   "executionResults": {
     "create_agreement": "FINISHED_WITH_RETURN",
